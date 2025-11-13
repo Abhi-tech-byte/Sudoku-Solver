@@ -3,69 +3,69 @@
   font-family: 'Poppins', sans-serif;
 }
 
-body {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
-  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+html, body {
+  width: 100%;
   margin: 0;
-  color: #fff;
 }
 
+/* ---- Base Layout ---- */
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: #fff;
+  position: relative;
+}
+
+/* ---- Container (card) ---- */
 .container {
   background: #1e1e2f;
-  padding: 2rem;
+  padding: 1.25rem;              /* tighter padding for small phones */
   border-radius: 1rem;
   box-shadow: 0 0 20px rgba(0,0,0,0.3);
   text-align: center;
-  width: 90%;
-  max-width: 500px;
+  width: clamp(320px, 92vw, 560px);  /* never too small or too wide */
+  z-index: 10;
 }
 
 h1 {
-  margin-bottom: 1rem;
+  margin: 0 0 0.75rem 0;
   color: #fff;
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
 }
 
+/* ---- Sudoku Grid ---- */
 #sudoku-grid {
   display: grid;
   grid-template-columns: repeat(9, 1fr);
+  width: 100%;                 /* fill the card width */
   border: 3px solid #000;
   background: #000;
+  margin: 0 auto;
 }
 
-/* Sudoku cell design */
+/* Sudoku cells */
 #sudoku-grid input {
   width: 100%;
-  height: 50px;
+  min-width: 0;                /* critical: prevents overflow in grid */
+  aspect-ratio: 1 / 1;         /* perfect squares */
   text-align: center;
-  font-size: 1.3rem;
+  font-size: clamp(0.9rem, 2.8vw, 1.25rem);
   border: 1px solid #999;
   outline: none;
   color: #111;
   transition: background 0.2s;
+  background: #f8f9fa;
 }
 
-/* Focus effect */
 #sudoku-grid input:focus {
   background: #c7f9cc;
 }
 
-/* Alternating 3×3 block colors */
-#sudoku-grid input:nth-child(1n) {
-  background: #f8f9fa;
-}
-
-/* Color pattern for 3x3 subgrids */
-#sudoku-grid input:nth-child(n+1):nth-child(-n+9),
-#sudoku-grid input:nth-child(n+19):nth-child(-n+27),
-#sudoku-grid input:nth-child(n+37):nth-child(-n+45),
-#sudoku-grid input:nth-child(n+55):nth-child(-n+63),
-#sudoku-grid input:nth-child(n+73):nth-child(-n+81) {
-  background: #f1f1f1;
-}
-
+/* 3×3 block tint */
 #sudoku-grid input:nth-child(1),
 #sudoku-grid input:nth-child(2),
 #sudoku-grid input:nth-child(3),
@@ -93,39 +93,22 @@ h1 {
 #sudoku-grid input:nth-child(73),
 #sudoku-grid input:nth-child(74),
 #sudoku-grid input:nth-child(75) {
-  background: #e8eaf6; /* light purple shade for alternate boxes */
+  background: #e8eaf6;
 }
 
-/* Thick border lines for 3x3 divisions */
-#sudoku-grid input {
-  border-width: 1px;
-}
-
-#sudoku-grid input:nth-child(3n) {
-  border-right: 2px solid #000;
-}
-
-#sudoku-grid input:nth-child(9n + 1) {
-  border-left: 2px solid #000;
-}
-
-#sudoku-grid input:nth-child(-n + 9) {
-  border-top: 2px solid #000;
-}
-
-#sudoku-grid input:nth-child(n + 73) {
-  border-bottom: 2px solid #000;
-}
-
+/* Thick borders for 3×3 divisions */
+#sudoku-grid input { border-width: 1px; }
+#sudoku-grid input:nth-child(3n) { border-right: 2px solid #000; }
+#sudoku-grid input:nth-child(9n + 1) { border-left: 2px solid #000; }
+#sudoku-grid input:nth-child(-n + 9) { border-top: 2px solid #000; }
+#sudoku-grid input:nth-child(n + 73) { border-bottom: 2px solid #000; }
 #sudoku-grid input:nth-child(n + 19):nth-child(-n + 27),
-#sudoku-grid input:nth-child(n + 46):nth-child(-n + 54) {
-  border-bottom: 2px solid #000;
-}
+#sudoku-grid input:nth-child(n + 46):nth-child(-n + 54) { border-bottom: 2px solid #000; }
 
-/* Buttons */
+/* ---- Buttons ---- */
 button {
-  margin: 10px;
-  padding: 10px 20px;
+  margin: 10px 8px 0;
+  padding: 10px 18px;
   background: #4f46e5;
   border: none;
   border-radius: 8px;
@@ -134,7 +117,66 @@ button {
   cursor: pointer;
   transition: 0.3s;
 }
+button:hover { background: #6366f1; }
 
-button:hover {
-  background: #6366f1;
+/* ---- Credits (top-right on desktop) ---- */
+.credits {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 10px 14px;
+  border-radius: 12px;
+  color: #f1f1f1;
+  text-align: left;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
+  width: 260px;
+  z-index: 20;
+}
+
+.credits h3 {
+  margin: 0 0 5px 0;
+  font-size: 1rem;
+  color: #fff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  padding-bottom: 3px;
+  text-align: center;
+}
+
+.credits p {
+  margin: 3px 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #e5e5e5;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  body { justify-content: flex-start; padding-top: 24px; }
+
+  .container {
+    width: clamp(320px, 94vw, 520px);
+    padding: 1rem;           /* tighter padding so grid fits comfortably */
+  }
+
+  #sudoku-grid { width: 100%; }  /* grid stays inside the card */
+  #sudoku-grid input { font-size: clamp(0.9rem, 4vw, 1.1rem); }
+
+  /* Move credits below the card on phones */
+  .credits {
+    position: static;
+    width: 100%;
+    margin-top: 16px;
+    text-align: center;
+    background: rgba(255,255,255,0.08);
+  }
+
+  .credits h3, .credits p { text-align: center; }
+}
+
+@media (max-width: 420px) {
+  .container { width: 94vw; }
+  #sudoku-grid input { font-size: clamp(0.85rem, 4.5vw, 1rem); }
+  button { padding: 8px 14px; font-size: 0.9rem; }
 }
