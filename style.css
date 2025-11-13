@@ -1,0 +1,140 @@
+* {
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  margin: 0;
+  color: #fff;
+}
+
+.container {
+  background: #1e1e2f;
+  padding: 2rem;
+  border-radius: 1rem;
+  box-shadow: 0 0 20px rgba(0,0,0,0.3);
+  text-align: center;
+  width: 90%;
+  max-width: 500px;
+}
+
+h1 {
+  margin-bottom: 1rem;
+  color: #fff;
+}
+
+#sudoku-grid {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  border: 3px solid #000;
+  background: #000;
+}
+
+/* Sudoku cell design */
+#sudoku-grid input {
+  width: 100%;
+  height: 50px;
+  text-align: center;
+  font-size: 1.3rem;
+  border: 1px solid #999;
+  outline: none;
+  color: #111;
+  transition: background 0.2s;
+}
+
+/* Focus effect */
+#sudoku-grid input:focus {
+  background: #c7f9cc;
+}
+
+/* Alternating 3×3 block colors */
+#sudoku-grid input:nth-child(1n) {
+  background: #f8f9fa;
+}
+
+/* Color pattern for 3x3 subgrids */
+#sudoku-grid input:nth-child(n+1):nth-child(-n+9),
+#sudoku-grid input:nth-child(n+19):nth-child(-n+27),
+#sudoku-grid input:nth-child(n+37):nth-child(-n+45),
+#sudoku-grid input:nth-child(n+55):nth-child(-n+63),
+#sudoku-grid input:nth-child(n+73):nth-child(-n+81) {
+  background: #f1f1f1;
+}
+
+#sudoku-grid input:nth-child(1),
+#sudoku-grid input:nth-child(2),
+#sudoku-grid input:nth-child(3),
+#sudoku-grid input:nth-child(10),
+#sudoku-grid input:nth-child(11),
+#sudoku-grid input:nth-child(12),
+#sudoku-grid input:nth-child(19),
+#sudoku-grid input:nth-child(20),
+#sudoku-grid input:nth-child(21),
+#sudoku-grid input:nth-child(28),
+#sudoku-grid input:nth-child(29),
+#sudoku-grid input:nth-child(30),
+#sudoku-grid input:nth-child(37),
+#sudoku-grid input:nth-child(38),
+#sudoku-grid input:nth-child(39),
+#sudoku-grid input:nth-child(46),
+#sudoku-grid input:nth-child(47),
+#sudoku-grid input:nth-child(48),
+#sudoku-grid input:nth-child(55),
+#sudoku-grid input:nth-child(56),
+#sudoku-grid input:nth-child(57),
+#sudoku-grid input:nth-child(64),
+#sudoku-grid input:nth-child(65),
+#sudoku-grid input:nth-child(66),
+#sudoku-grid input:nth-child(73),
+#sudoku-grid input:nth-child(74),
+#sudoku-grid input:nth-child(75) {
+  background: #e8eaf6; /* light purple shade for alternate boxes */
+}
+
+/* Thick border lines for 3x3 divisions */
+#sudoku-grid input {
+  border-width: 1px;
+}
+
+#sudoku-grid input:nth-child(3n) {
+  border-right: 2px solid #000;
+}
+
+#sudoku-grid input:nth-child(9n + 1) {
+  border-left: 2px solid #000;
+}
+
+#sudoku-grid input:nth-child(-n + 9) {
+  border-top: 2px solid #000;
+}
+
+#sudoku-grid input:nth-child(n + 73) {
+  border-bottom: 2px solid #000;
+}
+
+#sudoku-grid input:nth-child(n + 19):nth-child(-n + 27),
+#sudoku-grid input:nth-child(n + 46):nth-child(-n + 54) {
+  border-bottom: 2px solid #000;
+}
+
+/* Buttons */
+button {
+  margin: 10px;
+  padding: 10px 20px;
+  background: #4f46e5;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #6366f1;
+}
